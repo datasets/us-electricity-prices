@@ -1,0 +1,369 @@
+{
+  "name": "us-electricity-prices",
+  "title": "US Electricity Prices by State and Sector, Monthly since 2010",
+  "description": "What homes, businesses and industry pay for electricity in every US state, with sales, revenue and customers, each month since January 2010. The average home paid 17 cents per kilowatt-hour in 2025, up a third from 13 cents in 2019; in California the price rose by two thirds, to 31 cents, and in Iowa by under a tenth. From the US Energy Information Administration, updated monthly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "electricity prices",
+    "electricity price by state",
+    "power bills",
+    "residential electricity rates",
+    "cents per kWh",
+    "EIA-861M",
+    "utility rates",
+    "energy prices",
+    "data centres",
+    "electricity sales",
+    "US energy"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Work of the US federal government (US Energy Information Administration): public domain in the United States. EIA asks to be credited as the source.",
+      "path": "https://www.eia.gov/about/copyrights_reuse.php"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Energy Information Administration, Form EIA-861M, Sales and revenue (sales_revenue.xlsx)",
+      "path": "https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx",
+      "version": ""
+    },
+    {
+      "title": "EIA, Monthly Electric Power Industry Report (EIA-861M) data page",
+      "path": "https://www.eia.gov/electricity/data/eia861m/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 100,
+    "gate": {
+      "resources": {
+        "monthly-by-state": {
+          "key": [
+            "date",
+            "state",
+            "sector"
+          ],
+          "dateField": "date",
+          "minRows": 50000
+        },
+        "annual-by-state": {
+          "key": [
+            "year",
+            "state",
+            "sector"
+          ]
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "monthly-by-state",
+      "path": "data/monthly-by-state.csv",
+      "title": "Electricity sales, revenue, customers and price by state and sector, one row per state, sector and month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "state",
+          "sector"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "US state postal code (DC = District of Columbia)."
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Customer sector: residential (homes), commercial (offices, shops, data centres), industrial, transportation (electric railways and transit), or total.",
+            "constraints": {
+              "enum": [
+                "residential",
+                "commercial",
+                "industrial",
+                "transportation",
+                "total"
+              ]
+            }
+          },
+          {
+            "name": "revenue_thousand_usd",
+            "type": "number",
+            "description": "Revenue from electricity sales to ultimate customers, thousand US dollars."
+          },
+          {
+            "name": "sales_mwh",
+            "type": "number",
+            "description": "Electricity sold to ultimate customers, megawatt-hours."
+          },
+          {
+            "name": "customers",
+            "type": "integer",
+            "description": "Number of customers (accounts)."
+          },
+          {
+            "name": "price_cents_per_kwh",
+            "type": "number",
+            "description": "Average price, cents per kilowatt-hour (revenue divided by sales), as EIA publishes it; blank where a sector has no sales."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "final, or preliminary for EIA's estimates of recent months (revised when the annual EIA-861 survey is final).",
+            "constraints": {
+              "enum": [
+                "final",
+                "preliminary"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly-us",
+      "path": "data/monthly-us.csv",
+      "title": "US totals by sector, one row per sector and month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "sector"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Customer sector: residential (homes), commercial (offices, shops, data centres), industrial, transportation (electric railways and transit), or total.",
+            "constraints": {
+              "enum": [
+                "residential",
+                "commercial",
+                "industrial",
+                "transportation",
+                "total"
+              ]
+            }
+          },
+          {
+            "name": "revenue_thousand_usd",
+            "type": "number",
+            "description": "Revenue from electricity sales to ultimate customers, thousand US dollars."
+          },
+          {
+            "name": "sales_mwh",
+            "type": "number",
+            "description": "Electricity sold to ultimate customers, megawatt-hours."
+          },
+          {
+            "name": "customers",
+            "type": "integer",
+            "description": "Number of customers (accounts)."
+          },
+          {
+            "name": "price_cents_per_kwh",
+            "type": "number",
+            "description": "Average price, cents per kilowatt-hour (revenue divided by sales), as EIA publishes it; blank where a sector has no sales."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "final, or preliminary for EIA's estimates of recent months (revised when the annual EIA-861 survey is final).",
+            "constraints": {
+              "enum": [
+                "final",
+                "preliminary"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "annual-by-state",
+      "path": "data/annual-by-state.csv",
+      "title": "Electricity sales, revenue and average price by state and sector, one row per state, sector and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "state",
+          "sector"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "months",
+            "type": "integer",
+            "description": "Months the row covers: 12, or fewer for the current year to date."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "US state postal code (DC = District of Columbia)."
+          },
+          {
+            "name": "sector",
+            "type": "string",
+            "description": "Customer sector: residential (homes), commercial (offices, shops, data centres), industrial, transportation (electric railways and transit), or total.",
+            "constraints": {
+              "enum": [
+                "residential",
+                "commercial",
+                "industrial",
+                "transportation",
+                "total"
+              ]
+            }
+          },
+          {
+            "name": "revenue_thousand_usd",
+            "type": "number",
+            "description": "Revenue from electricity sales to ultimate customers, thousand US dollars."
+          },
+          {
+            "name": "sales_mwh",
+            "type": "number",
+            "description": "Electricity sold to ultimate customers, megawatt-hours."
+          },
+          {
+            "name": "price_cents_per_kwh",
+            "type": "number",
+            "description": "Average price for the year, cents per kilowatt-hour: the year's revenue divided by its sales; blank where there were no sales."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "preliminary if any month is preliminary, else final.",
+            "constraints": {
+              "enum": [
+                "final",
+                "preliminary"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "residential-price-rise",
+      "title": "Home electricity cost a third more in 2025 than in 2019; in California and Washington DC, about two thirds more",
+      "description": "Change in the average residential electricity price, 2019 to 2025, by state, per cent (2025 includes EIA's preliminary estimates).",
+      "resources": [
+        "annual-by-state"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 760,
+        "transform": [
+          {
+            "filter": "datum.sector == 'residential' && (datum.year == '2019' || datum.year == '2025' || datum.year == 2019 || datum.year == 2025)"
+          },
+          {
+            "calculate": "toNumber(datum.year) == 2019 ? toNumber(datum.price_cents_per_kwh) : null",
+            "as": "p2019"
+          },
+          {
+            "calculate": "toNumber(datum.year) == 2025 ? toNumber(datum.price_cents_per_kwh) : null",
+            "as": "p2025"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "max",
+                "field": "p2019",
+                "as": "p2019"
+              },
+              {
+                "op": "max",
+                "field": "p2025",
+                "as": "p2025"
+              }
+            ],
+            "groupby": [
+              "state"
+            ]
+          },
+          {
+            "calculate": "100 * (datum.p2025 / datum.p2019 - 1)",
+            "as": "change"
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#1d4ed8"
+        },
+        "encoding": {
+          "y": {
+            "field": "state",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null,
+              "labelFontSize": 10
+            }
+          },
+          "x": {
+            "field": "change",
+            "type": "quantitative",
+            "axis": {
+              "title": "Rise in home electricity price, 2019 to 2025 (%)"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "state",
+              "type": "nominal",
+              "title": "State"
+            },
+            {
+              "field": "p2019",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "2019 (cents/kWh)"
+            },
+            {
+              "field": "p2025",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "2025 (cents/kWh)"
+            },
+            {
+              "field": "change",
+              "type": "quantitative",
+              "format": ".0f",
+              "title": "Rise (%)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
