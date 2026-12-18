@@ -28,7 +28,7 @@
     {
       "title": "US Energy Information Administration, Form EIA-861M, Sales and revenue (sales_revenue.xlsx)",
       "path": "https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx",
-      "version": ""
+      "version": "data to 2026-09; sha256 ac60d38ab6d0ab28093b123e11a696f3f62ecb8d68d3adcba000f797ef6a3ed6"
     },
     {
       "title": "EIA, Monthly Electric Power Industry Report (EIA-861M) data page",
@@ -274,7 +274,7 @@
     {
       "name": "residential-price-rise",
       "title": "Home electricity cost a third more in 2025 than in 2019; in California and Washington DC, about two thirds more",
-      "description": "Change in the average residential electricity price, 2019 to 2025, by state, per cent (2025 includes EIA's preliminary estimates).",
+      "description": "Change in the average residential electricity price, 2019 to 2025, by state, per cent.",
       "resources": [
         "annual-by-state"
       ],

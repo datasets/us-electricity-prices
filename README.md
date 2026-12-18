@@ -3,13 +3,13 @@ American homes paid 17 cents per kilowatt-hour for electricity on average in 202
 ## What stands out
 
 - **Prices rose fastest from 2021.** The US average home price went from 13.0 cents in 2019 and 13.7 in 2021 to 15.0 in 2022 and 17.2 in 2025.
-- **The Northeast and California led.** After DC (69%) and California (64%) came Maine (55%), Maryland (49%), New York (47%) and New Jersey (42%). In Iowa, Nevada, Nebraska and Kansas the rise was 9% to 14%.
+- **The East Coast and California led.** After DC (69%) and California (64%) came Maine (55%), Maryland (49%), New York (47%) and New Jersey (42%). In Iowa, Nevada, Nebraska, Kansas and Alaska the rise was 9% to 14%.
 - **Hawaii pays most**, 40 cents a kilowatt-hour for homes in 2025; North Dakota and Idaho pay least, 12 cents.
 - **Businesses are using much more power in some states.** Sales to commercial customers, the sector that includes most data centres, rose 81% in Oregon and 60% in Virginia between 2019 and 2025.
 
 ## Data
 
-- `data/monthly-by-state.csv`: one row per state, sector and month (51 states including DC; five sectors: residential, commercial, industrial, transportation, total): revenue (thousand dollars), sales (megawatt-hours), customers and average price (cents per kilowatt-hour), about 51,000 rows from January 2010.
+- `data/monthly-by-state.csv`: one row per state, sector and month (50 states and DC, not Puerto Rico; five sectors: residential, commercial, industrial, transportation, total): revenue (thousand dollars), sales (megawatt-hours), customers and average price (cents per kilowatt-hour), about 51,000 rows from January 2010.
 - `data/monthly-us.csv`: the same for the US as a whole.
 - `data/annual-by-state.csv`: one row per state, sector and year, with the year's average price worked out as revenue divided by sales. The current year is year to date; `months` says how many months a row covers.
 
