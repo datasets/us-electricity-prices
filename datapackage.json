@@ -357,7 +357,11 @@
               "y": {
                 "field": "state",
                 "type": "nominal",
-                "sort": "-x",
+                "sort": {
+                  "field": "change",
+                  "op": "max",
+                  "order": "descending"
+                },
                 "axis": {
                   "title": null,
                   "labelFontSize": 10
@@ -408,7 +412,11 @@
               "y": {
                 "field": "state",
                 "type": "nominal",
-                "sort": "-x"
+                "sort": {
+                  "field": "change",
+                  "op": "max",
+                  "order": "descending"
+                }
               },
               "x": {
                 "field": "change",
