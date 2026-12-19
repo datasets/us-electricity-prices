@@ -274,14 +274,14 @@
     {
       "name": "residential-price-rise",
       "title": "Home electricity cost a third more in 2025 than in 2019; in California and Washington DC, about two thirds more",
-      "description": "Change in the average residential electricity price, 2019 to 2025, by state, per cent.",
+      "description": "Change in the average residential electricity price, 2019 to 2025, per cent: the 12 states with the biggest rises and the three with the smallest. The US as a whole rose 32%.",
       "resources": [
         "annual-by-state"
       ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
-        "height": 760,
+        "height": 420,
         "transform": [
           {
             "filter": "datum.sector == 'residential' && (datum.year == '2019' || datum.year == '2025' || datum.year == 2019 || datum.year == 2025)"
@@ -314,55 +314,114 @@
           {
             "calculate": "100 * (datum.p2025 / datum.p2019 - 1)",
             "as": "change"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "hi"
+              }
+            ],
+            "sort": [
+              {
+                "field": "change",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "lo"
+              }
+            ],
+            "sort": [
+              {
+                "field": "change",
+                "order": "ascending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.hi <= 12 || datum.lo <= 3"
           }
         ],
-        "mark": {
-          "type": "bar",
-          "color": "#111827"
-        },
-        "encoding": {
-          "y": {
-            "field": "state",
-            "type": "nominal",
-            "sort": "-x",
-            "axis": {
-              "title": null,
-              "labelFontSize": 10
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "state",
+                "type": "nominal",
+                "sort": "-x",
+                "axis": {
+                  "title": null,
+                  "labelFontSize": 10
+                }
+              },
+              "x": {
+                "field": "change",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Rise in home electricity price, 2019 to 2025 (%)"
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "type": "nominal",
+                  "title": "State"
+                },
+                {
+                  "field": "p2019",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "2019 (cents/kWh)"
+                },
+                {
+                  "field": "p2025",
+                  "type": "quantitative",
+                  "format": ".1f",
+                  "title": "2025 (cents/kWh)"
+                },
+                {
+                  "field": "change",
+                  "type": "quantitative",
+                  "format": ".0f",
+                  "title": "Rise (%)"
+                }
+              ]
             }
           },
-          "x": {
-            "field": "change",
-            "type": "quantitative",
-            "axis": {
-              "title": "Rise in home electricity price, 2019 to 2025 (%)"
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4,
+              "fontSize": 10
+            },
+            "encoding": {
+              "y": {
+                "field": "state",
+                "type": "nominal",
+                "sort": "-x"
+              },
+              "x": {
+                "field": "change",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "change",
+                "type": "quantitative",
+                "format": ".0f"
+              }
             }
-          },
-          "tooltip": [
-            {
-              "field": "state",
-              "type": "nominal",
-              "title": "State"
-            },
-            {
-              "field": "p2019",
-              "type": "quantitative",
-              "format": ".1f",
-              "title": "2019 (cents/kWh)"
-            },
-            {
-              "field": "p2025",
-              "type": "quantitative",
-              "format": ".1f",
-              "title": "2025 (cents/kWh)"
-            },
-            {
-              "field": "change",
-              "type": "quantitative",
-              "format": ".0f",
-              "title": "Rise (%)"
-            }
-          ]
-        }
+          }
+        ]
       }
     }
   ]
