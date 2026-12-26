@@ -28,7 +28,7 @@
     {
       "title": "US Energy Information Administration, Form EIA-861M, Sales and revenue (sales_revenue.xlsx)",
       "path": "https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx",
-      "version": "data to 2026-09; sha256 ac60d38ab6d0ab28093b123e11a696f3f62ecb8d68d3adcba000f797ef6a3ed6"
+      "version": "data to 2026-10; sha256 7e02418e61b9a0733f900e1cacf7ee0998b854a37328194ccfdae4bf45a4ddfd"
     },
     {
       "title": "EIA, Monthly Electric Power Industry Report (EIA-861M) data page",
