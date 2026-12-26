@@ -38,7 +38,9 @@ def fetch(path=None):
 def fmt(v, nd=2):
     if v is None or v == "" or v == ".":
         return ""
-    s = f"{float(v):.{nd}f}".rstrip("0").rstrip(".")
+    s = f"{float(v):.{nd}f}"
+    if "." in s:  # only trim decimals: a whole number such as 451210 keeps its zeros
+        s = s.rstrip("0").rstrip(".")
     return "0" if s in ("-0", "") else s
 
 
